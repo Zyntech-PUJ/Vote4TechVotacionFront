@@ -1,0 +1,84 @@
+.config-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8eaf6;
+}
+
+.config-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+
+  h1 {
+    font-size: 1.5rem;
+    color: #1a237e;
+    margin: 0 0 0.75rem;
+  }
+}
+
+.bienvenida {
+  color: #37474f;
+  margin: 0 0 1.5rem;
+}
+
+.instruccion {
+  color: #546e7a;
+  margin: 0 0 2rem;
+}
+
+.opciones {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.5rem 2rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s, box-shadow 0.15s;
+  min-width: 160px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .icono {
+    font-size: 2.5rem;
+  }
+
+  .titulo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .desc {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  &.urna {
+    background: #1a237e;
+    color: #fff;
+  }
+
+  &.domicilio {
+    background: #006064;
+    color: #fff;
+  }
+}

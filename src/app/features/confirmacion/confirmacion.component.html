@@ -1,0 +1,34 @@
+<div class="confirmacion-page">
+  <div class="container">
+    @if (votoService.ultimoVoto(); as voto) {
+      <div class="card confirmacion-card">
+        <div class="icono-exito">✓</div>
+        <h1>¡Voto Registrado!</h1>
+        <p class="mensaje">Tu voto ha sido registrado de manera exitosa y anónima.</p>
+
+        <div class="recibo">
+          <h3>Comprobante de Votación</h3>
+          <div class="recibo-item">
+            <span class="label">ID de Voto</span>
+            <span class="value codigo">{{ voto.votoId }}</span>
+          </div>
+          <div class="recibo-item">
+            <span class="label">Mesa</span>
+            <span class="value">{{ voto.idMesa }}</span>
+          </div>
+          <div class="recibo-item">
+            <span class="label">Fecha y Hora</span>
+            <span class="value">{{ voto.timestamp | date: 'dd/MM/yyyy HH:mm:ss' }}</span>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button class="btn btn-secondary" (click)="votarEnOtraEleccion()">
+            Votar en otra elección
+          </button>
+          <button class="btn btn-primary" (click)="finalizar()">Finalizar sesión</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

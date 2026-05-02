@@ -1,0 +1,25 @@
+<div class="config-container">
+  <div class="config-card">
+    <h1>Configuración de Máquina</h1>
+
+    @if (registradorNombre()) {
+      <p class="bienvenida">Bienvenido/a, <strong>{{ registradorNombre() }}</strong></p>
+    }
+
+    <p class="instruccion">Seleccione el tipo de máquina de votación:</p>
+
+    <div class="opciones">
+      <button class="opcion urna" (click)="seleccionar('URNA')">
+        <span class="icono">🗳️</span>
+        <span class="titulo">URNA</span>
+        <span class="desc">Votación presencial en mesa</span>
+      </button>
+
+      <button class="opcion domicilio" (click)="seleccionar('DOMICILIO')">
+        <span class="icono">🏠</span>
+        <span class="titulo">DOMICILIO</span>
+        <span class="desc">Votación en domicilio</span>
+      </button>
+    </div>
+  </div>
+</div>

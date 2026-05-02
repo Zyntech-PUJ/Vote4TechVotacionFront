@@ -1,0 +1,55 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="logo">
+      <img src="/logo.svg" alt="Vote4Tech" onerror="this.style.display='none'" />
+    </div>
+    <h1>Sistema de Votación</h1>
+    <h2>Acceso del Registrador</h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="usuario">Usuario</label>
+        <input
+          id="usuario"
+          type="text"
+          [ngModel]="usuario()"
+          (ngModelChange)="usuario.set($event)"
+          name="usuario"
+          placeholder="Ingrese su usuario"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)"
+          name="password"
+          placeholder="Ingrese su contraseña"
+          autocomplete="current-password"
+        />
+      </div>
+
+      @if (errorMsg()) {
+        <p class="error">{{ errorMsg() }}</p>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        @if (loading()) {
+          Verificando...
+        } @else {
+          Ingresar
+        }
+      </button>
+    </form>
+
+    <div class="back-footer">
+      <button class="btn-back" (click)="volverAInicio()" type="button">
+        ← Volver a identificación del votante
+      </button>
+    </div>
+  </div>
+</div>

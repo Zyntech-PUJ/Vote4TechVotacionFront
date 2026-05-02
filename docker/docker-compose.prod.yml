@@ -1,0 +1,28 @@
+# docker-compose para levantar el VotacionFront en la VM 10.43.97.237
+# en el puerto 4201, con Cloudflare Quick Tunnel (URL publica automatica).
+#
+# Uso:
+#   docker compose -f docker/docker-compose.prod.yml up -d --build
+#
+# Para ver la URL publica generada:
+#   docker logs vote4tech-votacion-cloudflared
+
+services:
+  votacion-front:
+    build:
+      context: ..          # raiz del repo Vote4TechVotacionFront
+      dockerfile: Dockerfile
+    image: vote4tech-votacion-front:latest
+    container_name: vote4tech-votacion-front
+    ports:
+      - "4201:80"          # nginx dentro del contenedor escucha en 80, se publica en 4201
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: vote4tech-votacion-cloudflared
+    command: tunnel --no-autoupdate --url http://localhost:4201
+    network_mode: host     # necesita red del host para alcanzar localhost:4201
+    depends_on:
+      - votacion-front
+    restart: unless-stopped

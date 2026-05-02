@@ -1,0 +1,46 @@
+<div class="identificacion-page">
+  <div class="card">
+    <div class="logo">
+      <h1>Portal de Votación</h1>
+      <p class="subtitle">Registraduría Nacional del Estado Civil</p>
+    </div>
+
+    <div class="machine-status">
+      <span [class]="configuracionClase()">● {{ configuracionLabel() }}</span>
+    </div>
+
+    <h2>Identificación del Votante</h2>
+    <p>Ingrese su número de cédula de ciudadanía para acceder a las elecciones disponibles.</p>
+
+    @if (error()) {
+      <div class="alert alert-danger">{{ error() }}</div>
+    }
+
+    <div class="form-group">
+      <label for="cedula">Cédula de Ciudadanía</label>
+      <input
+        id="cedula"
+        type="text"
+        [(ngModel)]="cedula"
+        placeholder="Ej: 1234567890"
+        (keyup.enter)="buscar()"
+        [disabled]="loading()"
+        maxlength="32"
+      />
+    </div>
+
+    <button class="btn btn-primary btn-full" (click)="buscar()" [disabled]="loading()">
+      @if (loading()) {
+        Verificando...
+      } @else {
+        Ingresar
+      }
+    </button>
+
+    <div class="config-footer">
+      <button class="btn-config" (click)="irAConfiguracion()" title="Configurar tipo de máquina">
+        ⚙ Configurar máquina
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="votacion-page">
+  <header class="page-header">
+    <div class="container">
+      <div class="header-content">
+        <button class="btn btn-secondary" (click)="volver()">← Volver</button>
+        <h1>{{ eleccion()?.nombre ?? 'Votación' }}</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    @if (loading()) {
+      <p class="loading-text">Cargando candidatos...</p>
+    }
+
+    @if (error()) {
+      <div class="alert alert-danger">{{ error() }}</div>
+    }
+
+    @if (!loading() && candidatos().length === 0 && !error()) {
+      <div class="alert alert-info">No hay candidatos disponibles para esta elección.</div>
+    }
+
+    <p class="instruccion">Seleccione un candidato y confirme su voto.</p>
+
+    <div class="candidatos-grid">
+      @for (candidato of candidatos(); track candidato.idCandidato) {
+        <div
+          class="card candidato-card"
+          [class.seleccionado]="seleccionado()?.idCandidato === candidato.idCandidato"
+          (click)="seleccionar(candidato)"
+        >
+          @if (candidato.fotoUrl) {
+            <img [src]="candidato.fotoUrl" [alt]="candidato.nombre" class="candidato-foto" />
+          }
+          <div class="candidato-info">
+            <span class="candidato-numero">N° {{ candidato.numero }}</span>
+            <h3>{{ candidato.nombre }}</h3>
+            <p class="partido">
+              @if (candidato.logoPartido) {
+                <img [src]="candidato.logoPartido" [alt]="candidato.nombrePartido" class="partido-logo" />
+              }
+              {{ candidato.siglaPartido }} — {{ candidato.nombrePartido }}
+            </p>
+          </div>
+          @if (seleccionado()?.idCandidato === candidato.idCandidato) {
+            <div class="check-icon">✓</div>
+          }
+        </div>
+      }
+    </div>
+
+    @if (seleccionado()) {
+      <div class="confirmacion-panel card">
+        <p>Has seleccionado: <strong>{{ seleccionado()!.nombre }}</strong></p>
+        <button
+          class="btn btn-primary btn-full"
+          (click)="confirmarVoto()"
+          [disabled]="submitting()"
+        >
+          @if (submitting()) {
+            Registrando voto...
+          } @else {
+            Confirmar Voto
+          }
+        </button>
+      </div>
+    }
+  </main>
+</div>
