@@ -21,6 +21,108 @@ Ambos frontends comparten el mismo VM en puertos diferentes y son completamente 
 
 ---
 
+## Ejecución Local
+
+> Para probar la aplicación completa sin acceso a los VMs de producción.
+
+### Opción A — Full Docker (un solo comando, recomendado)
+
+El `docker-compose.yml` de la **raíz del workspace** levanta toda la infraestructura local en un solo paso:
+
+```bash
+# Desde la carpeta raíz ("Arquitectura de Software")
+docker compose up -d
+```
+
+| Servicio | URL local | Nota |
+|----------|-----------|------|
+| RegistraduriaFront | http://localhost:4200 | |
+| **VotacionFront** | http://localhost:4201 | nginx sirve el build Angular |
+| RegistraduriaBack | http://localhost:8082 | Puerto 8082, no 8080 |
+| **VotacionBack** | http://localhost:8081 | |
+| PostgreSQL | localhost:5432 | DB: `vote4tech`, user: `postgres`, pass: `postgres123` |
+| CouchDB | localhost:5984 | user: `admin`, pass: `admin123` |
+
+> Las credenciales de BD son **distintas** a producción. El seed de datos se ejecuta automáticamente al iniciar los backends por primera vez.
+
+**Primera vez — crear las bases de CouchDB:**
+
+El docker-compose levanta CouchDB pero **no crea las bases de datos automáticamente**. Ejecutar una sola vez:
+
+```bash
+curl -X PUT http://admin:admin123@localhost:5984/votos_urna
+curl -X PUT http://admin:admin123@localhost:5984/votos_domicilio
+# Verificar:
+curl http://admin:admin123@localhost:5984/_all_dbs
+```
+
+Para ver los logs de este servicio:
+
+```bash
+docker compose logs -f votacion-front
+```
+
+Para parar todo:
+
+```bash
+docker compose down
+# Para borrar también los volúmenes de BD (reset completo):
+docker compose down -v
+```
+
+---
+
+### Opción B — `ng serve` con hot reload
+
+Útil para desarrollo Angular activo: los cambios de código se reflejan en el navegador al instante.
+
+**Paso 1 — Levantar solo DBs y backend con Docker:**
+
+```bash
+# Desde la carpeta raíz del workspace
+docker compose up -d postgres couchdb votacion-back
+```
+
+VotacionBack queda disponible en `http://localhost:8081`.
+
+No olvidar crear las bases de CouchDB si es la primera vez (ver arriba).
+
+**Paso 2 — El archivo `proxy.conf.json` ya está configurado correctamente** para local:
+
+```json
+{
+  "/api": {
+    "target": "http://localhost:8081",
+    "secure": false,
+    "pathRewrite": {
+      "^/api": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
+```
+
+> El `pathRewrite` elimina el prefijo `/api` antes de reenviar al backend.
+> Los controllers de VotacionBack no tienen prefijo `/api`
+> (`@RequestMapping("/eleccion")`, `@RequestMapping("/ciudadano")`, etc.).
+> Sin `pathRewrite`, todas las llamadas devolverían 404.
+
+**Paso 3 — Instalar dependencias y arrancar Angular:**
+
+```bash
+cd Vote4TechVotacionFront
+npm install
+ng serve
+```
+
+Abre http://localhost:4200 (Angular DevServer usa 4200 por defecto).
+
+> `angular.json` ya tiene `proxyConfig: "proxy.conf.json"` configurado en la sección `serve`,
+> por lo que el proxy se activa automáticamente con solo `ng serve` — no hace falta ningún flag adicional.
+
+---
+
 ## Archivos con Configuración Crítica
 
 | Archivo | Qué contiene |
