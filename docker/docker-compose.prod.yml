@@ -7,6 +7,8 @@
 # Para ver la URL publica generada:
 #   docker logs vote4tech-votacion-cloudflared
 
+name: vote4tech-votacion
+
 services:
   votacion-front:
     build:
